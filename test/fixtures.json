@@ -1,0 +1,15 @@
+{
+  "creator-rewards": {
+    "wallet": "7FVfSdnR9VPGjMtmBP1Hz9C2DFTpoNX8gVVRmnimnGt9",
+    "curve_vault": "J4L2vJBD7qHGEHDUewBUa2M6qqi8E77jm7sHHLaCdYc7",
+    "curve_unclaimed_sol": 0.003702,
+    "pool_vault": "HpAJv9eY4dW3apKyCZhEExxga65HCFSrCVA9Bj9sRCVL",
+    "pool_unclaimed_sol": 0,
+    "unclaimed_sol": 0.003702,
+    "curve_vault_exists": true,
+    "pool_vault_exists": true,
+    "unclaimed_usd": 0.26,
+    "means": "pump.fun pays creators a share of every trade into two vaults (curve trades, PumpSwap trades). This is what sits there unclaimed.",
+    "source": "The two pump.fun creator-vault accounts, read on chain."
+  }
+}

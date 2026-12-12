@@ -1,0 +1,48 @@
+{
+  "name": "pumpfun-creator-fees",
+  "version": "1.0.0",
+  "description": "Check how much SOL in pump.fun creator fees (creator rewards) a wallet has not claimed yet, on the bonding curve and PumpSwap, read on chain. Powered by memecoinapi.com.",
+  "type": "module",
+  "main": "index.js",
+  "exports": "./index.js",
+  "bin": {
+    "pumpfun-creator-fees": "cli.js"
+  },
+  "files": [
+    "index.js",
+    "cli.js",
+    "lib"
+  ],
+  "scripts": {
+    "test": "node --test test/run.test.js"
+  },
+  "keywords": [
+    "memecoin",
+    "solana",
+    "pumpfun",
+    "pump-fun",
+    "crypto",
+    "memecoin-api",
+    "solana-api",
+    "nodejs",
+    "cli",
+    "web3",
+    "creator-fees",
+    "creator-rewards",
+    "claim-fees",
+    "pumpswap",
+    "token-creator",
+    "pumpfun-api",
+    "revenue",
+    "onchain"
+  ],
+  "homepage": "https://memecoinapi.com",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/blixtrade/pumpfun-creator-fees.git"
+  },
+  "license": "MIT",
+  "engines": {
+    "node": ">=18"
+  }
+}
