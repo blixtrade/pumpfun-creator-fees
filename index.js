@@ -12,7 +12,7 @@ export function view(d) {
     'Unclaimed:   ' + num(d.unclaimed_sol, 4) + ' SOL (' + usd(d.unclaimed_usd) + ')',
     '  curve:     ' + num(d.curve_unclaimed_sol, 4) + ' SOL',
     '  PumpSwap:  ' + num(d.pool_unclaimed_sol, 4) + ' SOL',
-    d.means ? '\n' + d.means : '',
+    d.means ? '\n' + d.means : (d.unclaimed_sol === 0 ? '\nAll creator fees are claimed (nothing waiting).' : ''),
   ].join('\n').trimEnd();
 }
 
