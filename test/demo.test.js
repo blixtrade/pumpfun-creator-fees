@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import { execFileSync, spawnSync } from 'node:child_process';
 import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
+import { csv } from '../index.js';
 
 const cli = fileURLToPath(new URL('../cli.js', import.meta.url));
 const cleanEnv = { ...process.env };
@@ -27,4 +28,27 @@ test('cli --version and -v print package version and exit 0', () => {
     assert.equal(res.status, 0, res.stderr);
     assert.equal(res.stdout.trim(), version);
   }
+});
+
+test('csv() formats single and multiple wallets and CLI --demo --csv works offline', () => {
+  const single = csv({
+    wallet: 'W1',
+    unclaimed_sol: 1.25,
+    unclaimed_usd: 200,
+    curve_unclaimed_sol: 0.75,
+    pool_unclaimed_sol: 0.5,
+  });
+  assert.equal(single, 'wallet,unclaimed_sol,unclaimed_usd,curve_unclaimed_sol,pool_unclaimed_sol\nW1,1.25,200,0.75,0.5');
+
+  const multi = csv([
+    { wallet: 'W1', unclaimed_sol: 1, unclaimed_usd: 150, curve_unclaimed_sol: 1, pool_unclaimed_sol: 0 },
+    { wallet: 'W2', unclaimed_sol: 2, unclaimed_usd: 300, curve_unclaimed_sol: 0, pool_unclaimed_sol: 2 },
+  ]);
+  assert.equal(
+    multi,
+    'wallet,unclaimed_sol,unclaimed_usd,curve_unclaimed_sol,pool_unclaimed_sol\nW1,1,150,1,0\nW2,2,300,0,2',
+  );
+
+  const out = execFileSync(process.execPath, [cli, '--demo', '--csv'], { env: cleanEnv, encoding: 'utf8' });
+  assert.ok(out.startsWith('wallet,unclaimed_sol,unclaimed_usd,curve_unclaimed_sol,pool_unclaimed_sol\n'));
 });
