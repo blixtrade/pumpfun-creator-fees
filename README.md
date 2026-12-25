@@ -1,3 +1,26 @@
+<p align="center">
+  <img src="assets/hero.png" alt="pump.fun Creator Fees" width="100%">
+</p>
+
+<p align="center">
+  <img src="https://raw.githubusercontent.com/blixtrade/.github/main/assets/icons/solana.png" alt="solana" height="26">&nbsp;&nbsp;<img src="https://raw.githubusercontent.com/blixtrade/.github/main/assets/icons/pumpfun.png" alt="pumpfun" height="26">&nbsp;&nbsp;<img src="https://raw.githubusercontent.com/blixtrade/.github/main/assets/icons/discord.svg" alt="discord" height="26">&nbsp;&nbsp;<img src="https://raw.githubusercontent.com/blixtrade/.github/main/assets/icons/blix.png" alt="blix" height="26">&nbsp;&nbsp;<img src="https://raw.githubusercontent.com/blixtrade/.github/main/assets/icons/nodejs.svg" alt="nodejs" height="26">
+</p>
+
+<p align="center">
+  <a href="https://github.com/blixtrade/pumpfun-creator-fees/stargazers"><img src="https://img.shields.io/github/stars/blixtrade/pumpfun-creator-fees?style=for-the-badge&logo=github&color=8b5cf6&labelColor=0b101b" alt="GitHub stars"></a>
+  <img src="https://img.shields.io/badge/Dependencies-0-14f195?style=for-the-badge&labelColor=0b101b" alt="0 Dependencies">
+  <img src="https://img.shields.io/badge/Solana-On--Chain-14f195?style=for-the-badge&logo=solana&logoColor=white&labelColor=0b101b">
+  <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-38bdf8?style=for-the-badge&labelColor=0b101b" alt="MIT"></a>
+</p>
+
+<p align="center">
+  <b><a href="https://blixtrade.github.io">🌐 Live Web Hub (45+ Tools)</a></b> ·
+  <b><a href="https://memecoinapi.com">🔌 Memecoin API</a></b> ·
+  <b><a href="https://github.com/blixtrade">🛠️ @blixtrade Org</a></b>
+</p>
+
+---
+
 # pump.fun Creator Fees Checker
 
 Check how much SOL in pump.fun creator fees (creator rewards) a wallet has not claimed yet, on the bonding curve and PumpSwap, read on chain.
