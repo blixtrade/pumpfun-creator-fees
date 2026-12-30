@@ -1,6 +1,6 @@
 {
   "name": "pumpfun-creator-fees",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Check how much SOL in pump.fun creator fees (creator rewards) a wallet has not claimed yet, on the bonding curve and PumpSwap, read on chain. Powered by memecoinapi.com.",
   "type": "module",
   "main": "index.js",
