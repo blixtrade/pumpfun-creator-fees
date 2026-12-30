@@ -60,3 +60,19 @@ test('csv() formats single and multiple wallets and CLI --demo --csv works offli
   const out = execFileSync(process.execPath, [cli, '--demo', '--csv'], { env: cleanEnv, encoding: 'utf8' });
   assert.ok(out.startsWith('wallet,unclaimed_sol,unclaimed_usd,curve_unclaimed_sol,pool_unclaimed_sol\n'));
 });
+
+test('view distinguishes unknown fees from an actual zero', () => {
+  for (const value of [null, undefined, NaN, Infinity, -Infinity]) {
+    const output = view({
+      unclaimed_sol: value, unclaimed_usd: value,
+      curve_unclaimed_sol: value, pool_unclaimed_sol: value,
+    });
+    assert.equal(output, 'Wallet:      -\nUnclaimed:   - SOL (-)\n  curve:     - SOL\n  PumpSwap:  - SOL');
+    assert.equal(view(null), output);
+  }
+  const partial = view({ wallet: 'W1', curve_unclaimed_sol: 1.25, pool_unclaimed_sol: 0 });
+  assert.match(partial, /1\.25 SOL/);
+  assert.match(partial, /PumpSwap:\s+0 SOL/);
+  assert.doesNotMatch(partial, /All creator fees are claimed/);
+  assert.match(view({ unclaimed_sol: 0 }), /All creator fees are claimed/);
+});

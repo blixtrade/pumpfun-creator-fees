@@ -6,13 +6,15 @@ export const USAGE = 'Usage: pumpfun-creator-fees <wallet> [--json | --csv] [--e
 /** Unclaimed creator fees for a wallet, from its curve and pool fee vaults. */
 export const creatorFees = (wallet, o = {}) => call('/v1/memecoin/creator/' + addr(wallet, 'wallet') + '/rewards', o);
 
+const sol = (value) => Number.isFinite(value) ? num(value, 4) : '-';
+
 export function view(d) {
   return [
-    'Wallet:      ' + d.wallet,
-    'Unclaimed:   ' + num(d.unclaimed_sol, 4) + ' SOL (' + usd(d.unclaimed_usd) + ')',
-    '  curve:     ' + num(d.curve_unclaimed_sol, 4) + ' SOL',
-    '  PumpSwap:  ' + num(d.pool_unclaimed_sol, 4) + ' SOL',
-    d.means ? '\n' + d.means : (d.unclaimed_sol === 0 ? '\nAll creator fees are claimed (nothing waiting).' : ''),
+    'Wallet:      ' + (d?.wallet || '-'),
+    'Unclaimed:   ' + sol(d?.unclaimed_sol) + ' SOL (' + (Number.isFinite(d?.unclaimed_usd) ? usd(d.unclaimed_usd) : '-') + ')',
+    '  curve:     ' + sol(d?.curve_unclaimed_sol) + ' SOL',
+    '  PumpSwap:  ' + sol(d?.pool_unclaimed_sol) + ' SOL',
+    d?.means ? '\n' + d.means : (d?.unclaimed_sol === 0 ? '\nAll creator fees are claimed (nothing waiting).' : ''),
   ].join('\n').trimEnd();
 }
 
