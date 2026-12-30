@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
+import { parse } from '../lib/args.js';
 import { run, API } from '../index.js';
 
 const fx = JSON.parse(readFileSync(new URL('./fixtures.json', import.meta.url), 'utf8'));
@@ -58,4 +59,13 @@ test('a bad address fails before any request', async () => {
   calls = [];
   await assert.rejects(run({ ...cases[0].args, _: ['not-an-address', ...cases[0].args._.slice(1)] }), (e) => e.code === 'bad_address');
   assert.equal(calls.length, 0);
+});
+
+test('conflicting output flags fail before fetching in either order', async () => {
+  for (const flags of [['--json', '--csv'], ['--csv', '--json']]) {
+    calls = [];
+    const args = parse([...cases[0].args._, ...flags]);
+    await assert.rejects(run(args), /either --json or --csv/);
+    assert.equal(calls.length, 0);
+  }
 });

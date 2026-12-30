@@ -38,6 +38,7 @@ export function csv(d) {
 }
 
 export async function run(args) {
+  if (args.json && args.csv) throw new Error('Choose either --json or --csv, not both.');
   if (!args._[0]) throw new Error(USAGE);
   const rawMinimum = args['min-sol'];
   const minimum = rawMinimum === undefined ? 0 : Number(rawMinimum);
