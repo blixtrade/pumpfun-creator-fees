@@ -1,7 +1,7 @@
 import { call, addr, API, KEY_URL, MemecoinApiError } from './lib/client.js';
 import { usd, pct, num, short, ago, yes, table } from './lib/format.js';
 export { API, KEY_URL, MemecoinApiError };
-export const USAGE = 'Usage: pumpfun-creator-fees <wallet> [--json | --csv] [--exit-code] [--min-sol <n>]';
+export const USAGE = 'Usage: pumpfun-creator-fees <wallet> [wallet ...] [--json | --csv] [--exit-code] [--min-sol <n>]';
 
 /** Unclaimed creator fees for a wallet, from its curve and pool fee vaults. */
 export const creatorFees = (wallet, o = {}) => call('/v1/memecoin/creator/' + addr(wallet, 'wallet') + '/rewards', o);
@@ -45,6 +45,18 @@ export async function run(args) {
   if (rawMinimum === true || (typeof rawMinimum === 'string' && rawMinimum.trim() === '') || !Number.isFinite(minimum) || minimum < 0) {
     throw new Error('--min-sol must be a finite non-negative number');
   }
-  const data = await creatorFees(args._[0]);
-  return { data, text: view(data), exitCode: args['exit-code'] && (data.unclaimed_sol || 0) > minimum ? 2 : 0 };
+  const wallets = [...new Set(args._)];
+  for (const wallet of wallets) addr(wallet, 'wallet');
+  const rows = await Promise.all(wallets.map(wallet => creatorFees(wallet)));
+  if (rows.length === 1) {
+    return { data: rows[0], text: view(rows[0]), exitCode: args['exit-code'] && (rows[0].unclaimed_sol || 0) > minimum ? 2 : 0 };
+  }
+  const totalSol = rows.reduce((sum, row) => sum + Number(row.unclaimed_sol || 0), 0);
+  const totalUsd = rows.reduce((sum, row) => sum + Number(row.unclaimed_usd || 0), 0);
+  const text = table(rows, [
+    ['Wallet', row => row.wallet],
+    ['Unclaimed SOL', row => num(row.unclaimed_sol, 4)],
+    ['Unclaimed USD', row => usd(row.unclaimed_usd)],
+  ]) + '\n\nTotal unclaimed: ' + num(totalSol, 4) + ' SOL (' + usd(totalUsd) + ')';
+  return { data: rows, text, exitCode: args['exit-code'] && totalSol > minimum ? 2 : 0 };
 }
